@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Account Detail - MuleShield</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#0a0e18",
+                        "risk-medium": "#F59E0B",
+                        "on-primary-fixed": "#001a42",
+                        "on-primary-container": "#00285d",
+                        "secondary-fixed-dim": "#b9c8de",
+                        "tertiary": "#ffb786",
+                        "surface": "#0f131d",
+                        "on-background": "#dfe2f1",
+                        "secondary": "#b9c8de",
+                        "on-tertiary-fixed": "#311400",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "surface-tint": "#adc6ff",
+                        "risk-critical": "#EF4444",
+                        "secondary-container": "#39485a",
+                        "risk-high": "#F97316",
+                        "outline": "#8c909f",
+                        "primary": "#adc6ff",
+                        "on-tertiary-container": "#461f00",
+                        "tertiary-fixed": "#ffdcc6",
+                        "surface-dim": "#0f131d",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "surface-container-highest": "#313540",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#39485a",
+                        "primary-fixed": "#d8e2ff",
+                        "error-container": "#93000a",
+                        "data-orange": "#F7931A",
+                        "inverse-on-surface": "#2c303b",
+                        "on-primary": "#002e6a",
+                        "on-surface-variant": "#c2c6d6",
+                        "primary-container": "#4d8eff",
+                        "secondary-fixed": "#d4e4fa",
+                        "surface-variant": "#313540",
+                        "on-error": "#690005",
+                        "surface-container-low": "#171b26",
+                        "risk-low": "#10B981",
+                        "tertiary-container": "#df7412",
+                        "surface-bright": "#353944",
+                        "inverse-primary": "#005ac2",
+                        "on-secondary": "#233143",
+                        "on-secondary-container": "#a7b6cc",
+                        "background-deep": "#030304",
+                        "on-secondary-fixed": "#0d1c2d",
+                        "surface-container": "#1c1f2a",
+                        "inverse-surface": "#dfe2f1",
+                        "on-surface": "#dfe2f1",
+                        "outline-variant": "#424754",
+                        "background": "#0f131d",
+                        "surface-container-high": "#262a35",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-primary-fixed-variant": "#004395",
+                        "error": "#ffb4ab",
+                        "surface-card": "#161B26",
+                        "on-tertiary": "#502400"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-padding": "20px",
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "margin-page": "40px",
+                        "unit": "4px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-md": ["Space Grotesk"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Space Grotesk"],
+                        "table-data": ["Inter"],
+                        "display-kpi": ["Space Grotesk"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "table-data": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+                        "display-kpi": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #030304; color: #dfe2f1; }
+        .glass-panel { background: rgba(22, 27, 38, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.05); }
+    </style>
+</head>
+<body class="bg-background-deep text-on-surface antialiased font-body-md h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="w-[240px] h-full fixed left-0 top-0 bg-surface-dim dark:bg-background-deep border-r border-outline-variant flex flex-col h-full py-stack-lg z-50">
+<div class="px-gutter mb-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">MuleShield</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant opacity-70">Vigilance Protocol</p>
+</div>
+<div class="flex-1 overflow-y-auto">
+<ul class="space-y-unit">
+<li>
+<a class="flex items-center px-gutter py-3 text-on-surface-variant font-medium hover:bg-surface-variant/50 hover:text-on-surface transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3 text-lg" data-icon="dashboard">dashboard</span>
+<span class="font-body-md">Overview</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-gutter py-3 text-on-surface-variant font-medium hover:bg-surface-variant/50 hover:text-on-surface transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3 text-lg" data-icon="rule">rule</span>
+<span class="font-body-md">Investigation Queue</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-gutter py-3 text-primary font-bold border-r-2 border-primary bg-primary/5 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3 text-lg" data-icon="person_search">person_search</span>
+<span class="font-body-md">Account Detail</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="px-gutter mt-auto pt-4 border-t border-outline-variant/30">
+<div class="flex items-center gap-3">
+<img alt="Investigator Profile" class="w-8 h-8 rounded-full object-cover" data-alt="A small circular avatar of a security investigator, dimly lit with cool blue undertones in a high-tech environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaiL5qNnZCeuOh36HQalJgOeRLtWV4df63gT5aygoY_bUnOtlDNt7KFnfWja5xfSBxgNCqSq5zq2tz6sGpdWYFl4ZWhPa73nKRYxb6XNm8C8Wrma9eDmLG6R1Rg--fYO3PgUn35hzLwioZa1xdqMOuCBD9RzP9OaQFYqDr5owkhLGQAbThKODBbvR-qmuaumd02G7tkj56CdAI7XfLzgkv4O3YTs1geg65zx-rVRhB9kza6nlicHC7"/>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface">J. Doe</span>
+<span class="text-[10px] text-on-surface-variant">L3 Analyst</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 ml-[240px] flex flex-col h-full overflow-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-16 px-gutter bg-surface/80 backdrop-blur-md docked full-width top-0 sticky z-40 border-b border-outline-variant">
+<div class="flex items-center text-on-surface-variant font-body-md text-sm">
+<a class="hover:text-primary transition-colors" href="#">Investigation Queue</a>
+<span class="material-symbols-outlined mx-2 text-sm">chevron_right</span>
+<span class="text-on-surface font-medium">Account #MS-9921</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 overflow-y-auto p-gutter bg-background-deep">
+<div class="grid grid-cols-12 gap-gutter max-w-[1600px] mx-auto">
+<!-- Left Column (Wider) -->
+<div class="col-span-12 xl:col-span-8 flex flex-col gap-stack-md">
+<!-- Profile Header -->
+<div class="glass-panel rounded-lg p-stack-md flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full bg-surface-variant flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-3xl text-primary" data-weight="fill">account_circle</span>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Alex Rivera</h2>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">ID: #MS-9921 • AGE: 4.2 YRS</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="px-3 py-1 rounded bg-risk-high/15 border border-risk-high/30">
+<span class="font-label-caps text-label-caps text-risk-high font-bold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-risk-high animate-pulse"></span> FLAGGED
+                                </span>
+</div>
+</div>
+</div>
+<!-- Risk Timeline Placeholder -->
+<div class="glass-panel rounded-lg p-stack-md">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant">Risk Trajectory (30 Days)</h3>
+<span class="material-symbols-outlined text-outline">timeline</span>
+</div>
+<div class="h-48 w-full bg-surface-container-low rounded border border-outline-variant/20 flex items-center justify-center relative overflow-hidden">
+<!-- Conceptual Placeholder for Chart -->
+<div class="absolute inset-0 bg-gradient-to-t from-risk-high/5 to-transparent"></div>
+<svg class="absolute bottom-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<path class="text-risk-high/50" d="M0,80 Q10,70 20,85 T40,60 T60,80 T80,30 T100,20 L100,100 L0,100 Z" fill="none" stroke="currentColor" stroke-width="1"></path>
+</svg>
+<span class="font-label-caps text-label-caps text-on-surface-variant z-10 opacity-50">[Chart Visualization Area]</span>
+</div>
+</div>
+<!-- Transaction History -->
+<div class="glass-panel rounded-lg flex flex-col flex-1 min-h-[400px]">
+<div class="p-stack-md border-b border-outline-variant/30 flex justify-between items-center">
+<h3 class="font-label-caps text-label-caps text-on-surface">Recent Transactions</h3>
+<button class="font-label-caps text-label-caps text-primary hover:text-primary-container transition-colors flex items-center gap-1">
+                                Filter <span class="material-symbols-outlined text-[14px]">filter_list</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container/50">
+<tr>
+<th class="font-label-caps text-label-caps text-on-surface-variant p-4 font-normal">Date/Time</th>
+<th class="font-label-caps text-label-caps text-on-surface-variant p-4 font-normal">Merchant/Entity</th>
+<th class="font-label-caps text-label-caps text-on-surface-variant p-4 font-normal text-right">Amount</th>
+<th class="font-label-caps text-label-caps text-on-surface-variant p-4 font-normal text-center">Risk</th>
+<th class="font-label-caps text-label-caps text-on-surface-variant p-4 font-normal">Status</th>
+</tr>
+</thead>
+<tbody class="font-table-data text-table-data text-on-surface divide-y divide-outline-variant/10">
+<!-- High Risk Row -->
+<tr class="hover:bg-surface-variant/30 transition-colors bg-risk-high/5">
+<td class="p-4 whitespace-nowrap text-on-surface-variant">Oct 24, 14:32 UTC</td>
+<td class="p-4">CryptoXchange Int.</td>
+<td class="p-4 text-right font-mono">$12,500.00</td>
+<td class="p-4 text-center">
+<span class="inline-block px-2 py-0.5 rounded text-xs bg-risk-high/20 text-risk-high font-bold">94</span>
+</td>
+<td class="p-4"><span class="text-risk-high flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">block</span>Blocked</span></td>
+</tr>
+<!-- Medium Risk Row -->
+<tr class="hover:bg-surface-variant/30 transition-colors">
+<td class="p-4 whitespace-nowrap text-on-surface-variant">Oct 23, 09:15 UTC</td>
+<td class="p-4">Global Transfer Svcs</td>
+<td class="p-4 text-right font-mono">$4,200.00</td>
+<td class="p-4 text-center">
+<span class="inline-block px-2 py-0.5 rounded text-xs bg-risk-medium/20 text-risk-medium font-bold">68</span>
+</td>
+<td class="p-4"><span class="text-risk-medium flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">warning</span>Review</span></td>
+</tr>
+<!-- Low Risk Row -->
+<tr class="hover:bg-surface-variant/30 transition-colors">
+<td class="p-4 whitespace-nowrap text-on-surface-variant">Oct 22, 18:45 UTC</td>
+<td class="p-4">Local Grocery Ltd</td>
+<td class="p-4 text-right font-mono">$145.20</td>
+<td class="p-4 text-center">
+<span class="inline-block px-2 py-0.5 rounded text-xs bg-risk-low/20 text-risk-low font-bold">12</span>
+</td>
+<td class="p-4"><span class="text-risk-low flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">check_circle</span>Cleared</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column (Narrower) -->
+<div class="col-span-12 xl:col-span-4 flex flex-col gap-stack-md">
+<!-- Risk Summary Card -->
+<div class="glass-panel rounded-lg p-stack-md border-l-4 border-l-risk-high">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4">Cumulative Risk Assessment</h3>
+<div class="flex items-end gap-2 mb-6">
+<span class="font-display-kpi text-display-kpi text-risk-high">88</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant pb-2">/ 100</span>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span class="font-body-md text-on-surface">Velocity Anomaly</span>
+<span class="text-risk-high font-mono">High</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-risk-high h-full w-[90%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span class="font-body-md text-on-surface">Geographic Shift</span>
+<span class="text-risk-medium font-mono">Elevated</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-risk-medium h-full w-[65%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span class="font-body-md text-on-surface">Account Age</span>
+<span class="text-risk-low font-mono">Normal</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-risk-low h-full w-[20%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Panel -->
+<div class="glass-panel rounded-lg p-stack-md">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4">Investigator Actions</h3>
+<div class="flex flex-col gap-3">
+<button class="w-full py-2.5 px-4 bg-risk-critical/10 hover:bg-risk-critical/20 text-risk-critical border border-risk-critical/50 rounded font-label-caps text-label-caps transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]">ac_unit</span> Freeze Account
+                            </button>
+<button class="w-full py-2.5 px-4 bg-primary hover:bg-primary-container text-on-primary rounded font-label-caps text-label-caps transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]">publish</span> Escalate to Senior Analyst
+                            </button>
+<button class="w-full py-2.5 px-4 bg-surface hover:bg-surface-bright text-on-surface-variant border border-outline-variant rounded font-label-caps text-label-caps transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]">done_all</span> Dismiss Flag
+                            </button>
+</div>
+</div>
+<!-- Analyst Notes -->
+<div class="glass-panel rounded-lg p-stack-md flex-1 flex flex-col">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">edit_note</span> Case Notes
+                        </h3>
+<textarea class="w-full bg-background-deep border border-outline-variant/50 rounded p-3 font-body-md text-on-surface text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none flex-1 min-h-[120px] resize-none" placeholder="Enter investigation findings here..."></textarea>
+<div class="mt-3 flex justify-end">
+<button class="px-4 py-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface rounded font-label-caps text-label-caps text-xs transition-colors border border-outline-variant/30">Save Note</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
