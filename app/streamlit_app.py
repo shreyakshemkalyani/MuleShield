@@ -6,6 +6,10 @@ import os
 import shap
 import matplotlib.pyplot as plt
 import sys
+import warnings
+
+# Suppress the harmless SHAP LightGBM warning
+warnings.filterwarnings("ignore", message=".*LightGBM binary classifier with TreeExplainer.*")
 
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 from src.genai_explainer import explain_alert
